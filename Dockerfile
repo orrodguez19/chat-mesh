@@ -4,11 +4,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     git curl ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-# Instalar nats-server (broker que necesita chatmesh)
-RUN curl -L https://github.com/nats-io/nats-server/releases/latest/download/nats-server-v2.10.22-linux-amd64.tar.gz \
-    | tar -xz -C /tmp \
-    && mv /tmp/nats-server-*/nats-server /usr/local/bin/ \
-    && chmod +x /usr/local/bin/nats-server
+# Instalar nats-server con el script oficial (evita el error de tar.gz)
+RUN curl -sf https://binaries.nats.dev/nats-io/nats-server/v2@latest | PREFIX=/usr/local/bin sh
 
 WORKDIR /app
 
