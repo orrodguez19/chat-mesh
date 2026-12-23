@@ -27,16 +27,14 @@ jobs:
       - name: Start GUI
         run: |
           cd chatmesh
-          chatmesh gui &
+          chatmesh gui --config mesh/alice.toml &
           sleep 3
 
-      # Paso 1: iniciar Cloudflare Tunnel
       - name: Start Cloudflare Tunnel
         run: |
           cloudflared tunnel --url http://127.0.0.1:8765 > /tmp/tunnel.log 2>&1 &
           sleep 10
 
-      # Paso 2: mostrar la URL
       - name: Show Cloudflare URL
         run: |
           URL=$(grep -oE 'https://[a-z0-9-]+\.trycloudflare\.com' /tmp/tunnel.log | head -1)
@@ -45,7 +43,6 @@ jobs:
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "[$URL]($URL)" >> $GITHUB_STEP_SUMMARY
 
-      # Paso 3: mantener el runner activo
       - name: Keep runner alive
         run: |
           echo "Chat room running. Cancel workflow to stop."
